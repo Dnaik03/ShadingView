@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">ShadingView logo</title>
+  <desc id="desc">A flowing multicolour S symbol with three colour accents.</desc>
+  <defs>
+    <linearGradient id="spectrum" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#087FF5"/>
+      <stop offset="22%" stop-color="#4338E8"/>
+      <stop offset="43%" stop-color="#C02BD9"/>
+      <stop offset="62%" stop-color="#FF7A1A"/>
+      <stop offset="80%" stop-color="#F5D51B"/>
+      <stop offset="100%" stop-color="#08A889"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A855F7"/><stop offset="1" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7ED957"/><stop offset="1" stop-color="#0FAE9A"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD83D"/><stop offset="1" stop-color="#FF9417"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Flowing S ribbon -->
+  <path d="M 365 112
+           C 319 72, 224 78, 155 121
+           C 83 166, 88 250, 170 280
+           C 219 298, 302 291, 344 326
+           C 397 371, 352 435, 278 453
+           C 209 470, 135 444, 103 401"
+        fill="none" stroke="url(#spectrum)" stroke-width="82"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Colour accents -->
+  <path d="M 388 50 C 371 73, 355 91, 355 111 C 355 132, 370 147, 389 147
+           C 408 147, 423 132, 423 111 C 423 91, 406 70, 388 50 Z"
+        fill="url(#violet)"/>
+  <path d="M 448 91 C 423 99, 400 106, 391 123 C 382 140, 389 159, 406 168
+           C 424 177, 443 169, 452 152 C 461 135, 455 112, 448 91 Z"
+        fill="url(#green)"/>
+  <path d="M 463 181 C 439 174, 416 168, 400 178 C 384 188, 381 208, 391 224
+           C 401 241, 421 245, 438 235 C 455 225, 462 201, 463 181 Z"
+        fill="url(#gold)"/>
+</svg>
