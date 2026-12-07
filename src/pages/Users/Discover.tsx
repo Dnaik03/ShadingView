@@ -342,8 +342,8 @@ function Discover() {
               )
             }
             className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition ${openDropdown === 'colours' || colourCount
-              ? 'border-violet-400 bg-violet-50 text-violet-700'
-              : 'border-slate-200 bg-white text-slate-700 hover:border-violet-300'
+                ? 'border-violet-400 bg-violet-50 text-violet-700'
+                : 'border-slate-200 bg-white text-slate-700 hover:border-violet-300'
               }`}
           >
             Colours
@@ -405,8 +405,8 @@ function Discover() {
                   )
                 }
                 className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition ${isOpen || selectedCount > 0
-                  ? 'border-violet-400 bg-violet-50 text-violet-700'
-                  : 'border-slate-200 bg-white text-slate-700 hover:border-violet-300'
+                    ? 'border-violet-400 bg-violet-50 text-violet-700'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-violet-300'
                   }`}
               >
                 {group.shortLabel}
@@ -465,8 +465,8 @@ function Discover() {
 
                         <span
                           className={`flex h-4 w-4 items-center justify-center rounded border ${isSelected
-                            ? 'border-violet-600 bg-violet-600 text-white'
-                            : 'border-slate-300'
+                              ? 'border-violet-600 bg-violet-600 text-white'
+                              : 'border-slate-300'
                             }`}
                         >
                           {isSelected && <Check size={12} />}
@@ -536,17 +536,17 @@ function Discover() {
 
       {/* Palette Cards */}
       {!loading && !error && filteredPalettes.length > 0 && (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {filteredPalettes.map((palette) => {
             const isFavourite = favourites.includes(palette.id)
 
             return (
               <article
                 key={palette.id}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md"
+                className="overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md"
               >
                 {/* Colour Preview */}
-                <div className="relative flex h-32 overflow-hidden">
+                <div className="relative flex h-16 overflow-hidden rounded-t-xl">
                   {palette.base_colours.map((colour) => (
                     <div
                       key={colour.id}
@@ -554,7 +554,7 @@ function Discover() {
                       style={{ backgroundColor: colour.hex }}
                       title={`${colour.colour_name} — ${colour.hex}`}
                     >
-                      <span className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-md bg-slate-900/80 px-2 py-1 text-[10px] font-medium text-white opacity-0 transition group-hover/colour:opacity-100">
+                      <span className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 rounded-md bg-slate-900/80 px-2 py-1 text-[10px] font-medium text-white opacity-0 transition group-hover/colour:opacity-100">
                         {colour.hex.toUpperCase()}
                       </span>
                     </div>
@@ -569,10 +569,10 @@ function Discover() {
                         ? 'Remove from favourites'
                         : 'Add to favourites'
                     }
-                    className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-600 shadow-sm transition hover:scale-105 hover:text-rose-600 disabled:opacity-50"
+                    className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-slate-600 shadow-sm transition hover:scale-105 hover:text-rose-600 disabled:opacity-50"
                   >
                     <Heart
-                      size={18}
+                      size={16}
                       fill={isFavourite ? 'currentColor' : 'none'}
                       className={isFavourite ? 'text-rose-500' : ''}
                     />
@@ -582,11 +582,11 @@ function Discover() {
                 {/* Palette Information */}
                 <div className="space-y-3 p-4">
                   <div>
-                    <h3 className="truncate font-semibold text-slate-900">
+                    <h3 className="truncate text-sm font-semibold text-slate-900">
                       {palette.palette_name}
                     </h3>
 
-                    <p className="mt-1 line-clamp-2 min-h-10 text-sm leading-5 text-slate-500">
+                    <p className="mt-1 line-clamp-2 min-h-10 text-xs leading-5 text-slate-500">
                       {palette.description ||
                         'Explore this curated colour combination.'}
                     </p>
@@ -596,7 +596,7 @@ function Discover() {
                     {getCategories(palette).slice(0, 4).map((category) => (
                       <span
                         key={category.id}
-                        className="rounded-full bg-violet-50 px-2.5 py-1 text-[10px] font-medium text-violet-700"
+                        className="rounded-full bg-violet-50 px-2 py-1 text-[10px] font-medium text-violet-700"
                       >
                         {category.label}
                       </span>
@@ -605,7 +605,8 @@ function Discover() {
 
                   <div className="flex items-center justify-between border-t border-slate-100 pt-3">
                     <span className="text-xs text-slate-400">
-                      {palette.base_colours.length} colours
+                      {palette.base_colours.length}{' '}
+                      {palette.base_colours.length === 1 ? 'colour' : 'colours'}
                     </span>
 
                     <button
