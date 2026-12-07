@@ -136,8 +136,6 @@ function Favourites() {
 
       if (deleteError) throw deleteError
 
-      // Record removal event
-
       setPalettes((current) =>
         current.filter((palette) => palette.id !== paletteId)
       )
@@ -290,7 +288,7 @@ function Favourites() {
 
       {/* PALETTE CARDS */}
       {!loading && palettes.length > 0 && (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
 
           {palettes.map((palette) => {
             const isBusy = busyIds.includes(palette.id)
@@ -298,11 +296,11 @@ function Favourites() {
             return (
               <article
                 key={palette.id}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md"
+                className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md"
               >
 
                 {/* COLOUR PREVIEW */}
-                <div className="relative flex h-32 overflow-hidden">
+                <div className="relative flex h-16 overflow-hidden rounded-t-xl">
 
                   {palette.base_colours.map((colour) => (
                     <div
@@ -324,38 +322,32 @@ function Favourites() {
                     disabled={isBusy}
                     aria-label="Remove from favourites"
                     title="Remove favourite"
-                    className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-rose-500 shadow-sm transition hover:scale-105 hover:bg-white disabled:opacity-50"
+                    className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-rose-500 shadow-sm transition hover:scale-105 hover:bg-white disabled:opacity-50"
                   >
                     {isBusy ? (
-                      <Loader2 size={17} className="animate-spin" />
+                      <Loader2 size={15} className="animate-spin" />
                     ) : (
-                      <Heart size={18} fill="currentColor" />
+                      <Heart size={16} fill="currentColor" />
                     )}
                   </button>
 
                 </div>
 
                 {/* PALETTE INFORMATION */}
-                <div className="space-y-3 p-4">
+                <div className="flex flex-1 flex-col p-4">
 
-                  <div>
-                    <h3 className="truncate font-semibold text-slate-900">
+                  <div className="flex-1">
+                    <h3 className="truncate text-sm font-semibold text-slate-900">
                       {palette.palette_name}
                     </h3>
 
-                    <p className="mt-1 line-clamp-2 min-h-10 text-sm leading-5 text-slate-500">
+                    <p className="mt-1 line-clamp-2 h-10 text-xs leading-5 text-slate-500">
                       {palette.description ||
                         'Explore this curated colour combination.'}
                     </p>
                   </div>
 
-                  {palette.suggested_use && (
-                    <p className="text-xs text-violet-600">
-                      Purpose: {palette.suggested_use}
-                    </p>
-                  )}
-
-                  <div className="flex items-center justify-between border-t border-slate-100 pt-3">
+                  <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
 
                     <span className="text-xs text-slate-400">
                       {palette.base_colours.length} colours
@@ -371,29 +363,24 @@ function Favourites() {
                       className="text-xs font-semibold text-violet-600 hover:text-violet-800"
                     >
                       View Palette
-                      <ArrowRight
-                        size={13}
-                        className="ml-1 inline"
-                      />
+                      <ArrowRight size={13} className="ml-1 inline" />
                     </button>
 
                   </div>
 
-                  {/* ACTIONS */}
-                  <div className="flex gap-2 border-t border-slate-100 pt-3">
+                  <div className="mt-3 flex gap-2 border-t border-slate-100 pt-3">
 
                     <button
                       type="button"
                       onClick={() => usePalette(palette.id)}
                       disabled={isBusy}
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {isBusy ? (
-                        <Loader2 size={15} className="animate-spin" />
+                        <Loader2 size={14} className="animate-spin" />
                       ) : (
-                        <Copy size={15} />
+                        <Copy size={14} />
                       )}
-
                       Use Palette
                     </button>
 
@@ -403,9 +390,9 @@ function Favourites() {
                       disabled={isBusy}
                       aria-label="Remove palette"
                       title="Remove from favourites"
-                      className="flex h-9 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50"
+                      className="flex h-8 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50"
                     >
-                      <Trash2 size={16} />
+                      <Trash2 size={14} />
                     </button>
 
                   </div>
